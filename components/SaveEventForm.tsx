@@ -9,6 +9,23 @@ const inputCls =
 const dateInputCls =
   "w-full appearance-none rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 [color-scheme:light] dark:[color-scheme:dark]";
 
+function SavedNotice() {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => setVisible(false), 3000);
+    return () => clearTimeout(timeout);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <span className="text-sm text-emerald-600 dark:text-emerald-400 font-medium shrink-0">
+      Salvato ✓
+    </span>
+  );
+}
+
 type Props = {
   eventId: string;
   defaultName: string;
@@ -30,16 +47,6 @@ export function SaveEventForm({
     updateEvent.bind(null, eventId),
     {}
   );
-
-  const [showSuccess, setShowSuccess] = useState(false);
-
-  useEffect(() => {
-    if (state.success) {
-      setShowSuccess(true);
-      const t = setTimeout(() => setShowSuccess(false), 3000);
-      return () => clearTimeout(t);
-    }
-  }, [state]);
 
   return (
     <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-5">
@@ -101,11 +108,7 @@ export function SaveEventForm({
           >
             {pending ? "Salvataggio…" : "Salva modifiche"}
           </button>
-          {showSuccess && (
-            <span className="text-sm text-emerald-600 dark:text-emerald-400 font-medium shrink-0">
-              Salvato ✓
-            </span>
-          )}
+          {state.savedAt ? <SavedNotice key={state.savedAt} /> : null}
         </div>
         {state.error && (
           <p className="text-xs text-red-600 dark:text-red-400">{state.error}</p>

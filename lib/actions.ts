@@ -76,9 +76,9 @@ export async function createEvent(
 
 export async function updateEvent(
   eventId: string,
-  _prevState: { error?: string; success?: boolean },
+  _prevState: { error?: string; success?: boolean; savedAt?: number },
   formData: FormData
-): Promise<{ error?: string; success?: boolean }> {
+): Promise<{ error?: string; success?: boolean; savedAt?: number }> {
   try {
     const cookieStore = await cookies();
     if (!cookieStore.get(`admin_${eventId}`)) return { error: "Non autorizzato" };
@@ -100,7 +100,7 @@ export async function updateEvent(
 
     revalidatePath(`/evento/${eventId}/admin`);
     revalidatePath(`/evento/${eventId}`);
-    return { success: true };
+    return { success: true, savedAt: Date.now() };
   } catch {
     return { error: "Errore durante il salvataggio" };
   }
